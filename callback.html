@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Volviendo a tu app…</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 32rem; margin: 4rem auto; padding: 0 1rem; color: #1f2d4d; }
+  a { color: #1a73ff; word-break: break-all; }
+</style>
+</head>
+<body>
+<h1>Volviendo a tu app…</h1>
+<p id="msg">Te estoy redirigiendo a tu servidor. Si no ocurre nada, pulsa el enlace:</p>
+<p><a id="link" href="#">Continuar</a></p>
+<script>
+  // EDITA ESTA LÍNEA: dirección de tu app en el NAS (sin barra final, con /callback)
+  const TARGET = "http://192.168.20.10:8000/callback";
+
+  // Reenvía tal cual lo que devuelve el banco (?code=...&state=... o ?error=...)
+  const dest = TARGET + window.location.search;
+  document.getElementById("link").href = dest;
+  window.location.replace(dest);
+</script>
+</body>
+</html>
